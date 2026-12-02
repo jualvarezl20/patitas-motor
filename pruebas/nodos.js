@@ -9,12 +9,13 @@ const nodo3 =new Nodo({fecha:"20/05",motivo:"Limpieza dental",veterinario:"Dr. R
 cabeza=nodo1
 cabeza.siguiente=nodo2
 nodo2.siguiente=nodo3
+nodo3.siguiente=null
 
 let actual=cabeza
-let total=0
+total=0
 while (actual!==null){
-    total+=actual.dato.costo
-    actual=actual.siguiente
+    total+=actual.costo
+    actual=actual.siguinte
 }
 
 console.log(total)
