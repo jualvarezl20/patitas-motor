@@ -5,10 +5,4 @@ class Nodo{
     }
 }
 
-
 module.exports=Nodo
-
-
-
-
-
