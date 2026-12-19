@@ -285,3 +285,39 @@ Si el descuento se pone dentro de la función recursiva, se aplica en cada llama
 - Cirugías: (567.000 + 135.000) × 0,9 = 631.800
 
 Da 631.800 en vez de 702.000. Los servicios del nivel más profundo quedan con dos descuentos encima (casi 19 % en vez de 10 %), y entre más niveles tenga el catálogo, más se descuenta. Por eso primero sumo todo y después aplico el 10 % una sola vez.
+
+
+# MiniReto 11
+
+## Métodos recursivos en la lista
+
+Cada método tiene una función auxiliar que recibe un nodo. El caso base es nodo null, y la reducción es llamar con nodo.siguiente, que es una lista más pequeña.
+
+- tamanioRecursivo: null da 0, si no 1 + el tamaño del resto.
+- costoTotalRecursivo: null da 0, si no el costo del nodo + el costo del resto.
+- buscarRecursivo: null da null, si el nodo cumple lo devuelvo, si no busco en el resto.
+- imprimirAlReves: primero llamo con el siguiente y después imprimo el nodo.
+
+imprimirAlReves no usa arreglos ni pilas porque la pila de llamadas hace ese trabajo. Cada llamada queda esperando mientras baja hasta el final. Cuando llega a null empiezan a devolverse desde la última, y cada una imprime su nodo al salir, entonces el último nodo se imprime primero.
+
+## Comparación con las iterativas
+
+Con los historiales de Lola, Toby y Mía, las versiones recursivas dan lo mismo que las iterativas en tamaño, costo total y búsqueda. Con la lista vacía también.
+
+## Lista con 100.000 atenciones
+
+El tamaño y el costo iterativos funcionan bien, pero tamanioRecursivo da RangeError: Maximum call stack size exceeded. Cada llamada ocupa un espacio en la pila de llamadas y no se libera hasta que llega al final, entonces con 100.000 nodos hay 100.000 llamadas abiertas al tiempo y Node se queda sin espacio. Eso es memoria O(n) solo para la pila.
+
+## Tabla comparativa
+
+| Operación | Iterativa tiempo | Iterativa memoria | Recursiva tiempo | Recursiva memoria |
+|---|---|---|---|---|
+| tamaño | O(1) con tamanio, O(n) contando | O(1) | O(n) | O(n) |
+| costo total | O(n) | O(1) | O(n) | O(n) |
+| buscar | O(n) | O(1) | O(n) | O(n) |
+| imprimir al revés | O(n) con un arreglo o pila | O(n) | O(n) | O(n) |
+
+## Decisión
+
+- tamaño, costo total y buscar: dejo las iterativas como oficiales. Hacen el mismo trabajo sin gastar pila y no se rompen con historiales grandes.
+- imprimir al revés: dejo la recursiva para historiales normales, porque es corta y clara y cualquier versión iterativa también necesita O(n) de memoria extra. Si un historial llegara a ser enorme, la cambiaría por una con Pila.
