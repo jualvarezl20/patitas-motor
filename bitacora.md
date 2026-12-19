@@ -263,3 +263,25 @@ Cirugías no tiene servicios propios, entonces llama a sus dos subcategorías. E
 | 4 | contarServicios(Cirugías), contarServicios(Limpieza dental) |
 | 5 | sale Limpieza dental con 1, queda contarServicios(Cirugías) con total 3 |
 | 6 | sale Cirugías con 3, la pila queda vacía |
+
+
+# MiniReto 10
+
+## Funciones
+
+- buscarServicio: busca en los servicios de la categoría y si no está baja a cada subcategoría. En cuanto una llamada lo encuentra hace return, entonces no sigue recorriendo las demás ramas.
+- rutaDeServicio: igual que buscar, pero al devolverse cada llamada le pone adelante el nombre de su categoría. Gata da ["Patitas", "Cirugías", "Esterilización", "Gata"] y Peluquería da null.
+- precioPaquete: separé la suma recursiva (sumarServicios) del descuento. precioPaquete llama la suma una vez y al final multiplica por 0,9. Cirugías suma 780.000 y el paquete queda en 702.000.
+- serviciosEnRango: junta los servicios del nivel que están en el rango y les agrega los de cada subcategoría. Entre 80.000 y 150.000 salen cinco: Consulta a domicilio, Dermatología, Cardiología, Con anestesia y Triple felina.
+
+Probé cada una con algo del primer nivel (Consulta general), algo del nivel más profundo (Gata) y algo que no existe (Peluquería). También con una categoría vacía, que da 0 en el paquete.
+
+## El error del descuento repetido
+
+Si el descuento se pone dentro de la función recursiva, se aplica en cada llamada:
+
+- Esterilización: (280.000 + 350.000) × 0,9 = 567.000
+- Limpieza dental: 150.000 × 0,9 = 135.000
+- Cirugías: (567.000 + 135.000) × 0,9 = 631.800
+
+Da 631.800 en vez de 702.000. Los servicios del nivel más profundo quedan con dos descuentos encima (casi 19 % en vez de 10 %), y entre más niveles tenga el catálogo, más se descuenta. Por eso primero sumo todo y después aplico el 10 % una sola vez.
