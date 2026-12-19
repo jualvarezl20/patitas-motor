@@ -106,3 +106,37 @@ El reporte (node src/reporte.js) muestra cada historial en orden, cuántas atenc
 | Eliminar la primera | O(1), la cabeza pasa al siguiente | O(n) con shift, mueve todos los elementos |
 
 La lista gana cuando se agrega o se quita al inicio, y el arreglo gana cuando hay que ir directo a una posición.
+
+
+# MiniReto 5
+
+## Estado de la cola
+
+- Encolo a Lola: frente Lola, final Lola.
+- Encolo a Toby: Lola -> Toby. Frente Lola, final Toby.
+- Encolo a Mía: Lola -> Toby -> Mía. Frente Lola, final Mía.
+- Desencolo: sale Lola. Queda Toby -> Mía, frente Toby, final Mía.
+
+Se encola por el final y se desencola por el frente, entonces el primero que llega es el primero que sale (FIFO). Reutilicé la clase Nodo.
+
+## Pruebas
+
+Encolé cinco turnos (Lola, Toby, Mía, Max y Luna) y salieron en el mismo orden. Desencolar con la cola vacía devuelve null, frente y final quedan en null y el tamaño en 0.
+
+## Cola con nodos vs arreglo con push y shift
+
+Encolar y desencolar 100.000 turnos:
+
+| Implementación | Tiempo |
+|---|---|
+| Cola con nodos | 23 ms |
+| Arreglo con push y shift | 788 ms |
+
+| Operación | Cola con nodos | Arreglo |
+|---|---|---|
+| encolar | O(1) | O(1) con push |
+| desencolar | O(1) | O(n) con shift |
+| verFrente | O(1) | O(1) |
+| tamanio | O(1) | O(1) |
+
+La diferencia está en desencolar. shift saca el primero y después corre todos los demás una posición hacia adelante, entonces con muchos turnos cada salida cuesta más. En la cola con nodos solo muevo la referencia del frente al siguiente.
