@@ -203,3 +203,24 @@ El primer elemento de cada pila es el tope.
 | 8 | rehacer | [A, B, C] | [agregar C, agregar B, agregar A] | [] |
 
 En el paso 8 rehacer no hace nada porque agregar C vació la pila de rehacer. Deshacer y rehacer con las pilas vacías devuelven false sin errores. node pruebas/editor.js muestra OK en los ocho pasos.
+
+
+# MiniReto 8
+
+## Simulación completa
+
+Ahora cada atención que termina se registra en el historial de la mascota a través del Editor. Para probar el deshacer simulé un error: la atención de Kira quedó primero en el historial de Luna, se corrige con deshacer y luego se registra en Kira. Al final las siete atenciones quedan en su historial correcto.
+
+Si se llama al siguiente con la sala vacía, llamarSiguiente devuelve null y la simulación muestra "No hay mascotas en la sala de espera", sin fallar.
+
+## Estructuras del motor
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales |
+|---|---|---|---|
+| Nodo | | Pieza de todas las estructuras | crear O(1) |
+| ListaEnlazada | Secuencial | Historial clínico de cada mascota | agregar al final e inicio O(1), buscar y eliminar O(n), recorrer O(n) |
+| RegistroClinico | Map | Encontrar el historial de una mascota | registrar O(1), obtener historial O(1) |
+| Cola | FIFO | Sala de espera | encolar, desencolar y ver frente O(1) |
+| Recepcion | Dos colas | Urgencias primero | registrar llegada y llamar siguiente O(1) |
+| Pila | LIFO | Deshacer y rehacer | apilar, desapilar y ver tope O(1) |
+| Editor | Dos pilas | Corregir errores del registro | agregar O(1), eliminar O(n), deshacer y rehacer O(1) u O(n) si hay que buscar en el historial |
