@@ -1,5 +1,5 @@
-const RegistroClinico=require("./RegistroClinico")
-const {atenciones}=require("./datos")
+const RegistroClinico=require("./dominio/RegistroClinico")
+const {atenciones}=require("./dominio/datos")
 
 const registro=new RegistroClinico()
 for (const atencion of atenciones){

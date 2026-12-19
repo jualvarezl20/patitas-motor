@@ -1,4 +1,4 @@
-const ListaEnlazada=require("../src/ListaEnlazada")
+const ListaEnlazada=require("../src/estructuras/ListaEnlazada")
 
 function revisar(nombre, lista, esperado){
     const datos=lista.aArreglo()

@@ -1,4 +1,4 @@
-const Cola=require("../src/Cola")
+const Cola=require("../src/estructuras/Cola")
 
 const sala=new Cola()
 sala.encolar({mascota:"Lola",tutor:"Ana",horaLlegada:"8:00",motivo:"Control"})

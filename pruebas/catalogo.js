@@ -1,4 +1,4 @@
-const {catalogo,contarServicios,listarCatalogo,profundidad,buscarServicio,rutaDeServicio,precioPaquete,serviciosEnRango}=require("../src/catalogo")
+const {catalogo,contarServicios,listarCatalogo,profundidad,buscarServicio,rutaDeServicio,precioPaquete,serviciosEnRango}=require("../src/dominio/catalogo")
 
 function revisar(nombre, obtenido, esperado){
     let estado="FALLA"

@@ -1,7 +1,7 @@
-const Recepcion=require("./Recepcion")
-const RegistroClinico=require("./RegistroClinico")
-const Editor=require("./Editor")
-const {turnosSabado}=require("./datos")
+const Recepcion=require("./dominio/Recepcion")
+const RegistroClinico=require("./dominio/RegistroClinico")
+const Editor=require("./dominio/Editor")
+const {turnosSabado}=require("./dominio/datos")
 
 const DURACION=20
 

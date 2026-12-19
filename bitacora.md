@@ -321,3 +321,33 @@ El tamaño y el costo iterativos funcionan bien, pero tamanioRecursivo da RangeE
 
 - tamaño, costo total y buscar: dejo las iterativas como oficiales. Hacen el mismo trabajo sin gastar pila y no se rompen con historiales grandes.
 - imprimir al revés: dejo la recursiva para historiales normales, porque es corta y clara y cualquier versión iterativa también necesita O(n) de memoria extra. Si un historial llegara a ser enorme, la cambiaría por una con Pila.
+
+
+# MiniReto 12
+
+## Lanzamiento v1.0
+
+Organicé src en dos carpetas: estructuras (Nodo, ListaEnlazada, Cola y Pila) y dominio (RegistroClinico, Recepcion, Editor, catálogo y datos). Tuve que cambiar las rutas de los require.
+
+node demo.js muestra las cinco secciones: el catálogo con su jerarquía, la simulación de la mañana con urgencias, la corrección con deshacer y rehacer, los historiales finales y la búsqueda de Gata con su ruta y el precio del paquete de Cirugías.
+
+En pruebas/todo.js dejé al menos un caso normal y un caso borde de cada estructura. Salen 26 OK y 0 FALLA.
+
+## Resumen de la semana
+
+| MiniReto | Qué hice | Estructura y por qué |
+|---|---|---|
+| 1 | Nodos enlazados a mano y el enlace perdido | Nodo, para entender la pieza mínima |
+| 2 | Lista con cabeza, cola y tamanio | Lista enlazada, para agregar al final y al inicio sin recorrer |
+| 3 | Buscar, insertar en medio y eliminar | Lista enlazada, recorriendo con anterior y actual |
+| 4 | Registro de varias mascotas y reporte v0.1 | Map con una lista por mascota, para encontrar el historial rápido |
+| 5 | Sala de espera | Cola, porque el primero que llega es el primero que se atiende |
+| 6 | Urgencias primero y simulación | Dos colas, una por tipo, para respetar el orden dentro de cada una |
+| 7 | Deshacer y rehacer | Dos pilas, porque siempre se deshace lo último que se hizo |
+| 8 | Todo junto en la mañana del sábado, v0.2 | Cola, pila y lista trabajando juntas |
+| 9 | Catálogo con categorías dentro de categorías | Recursión, porque cada subcategoría tiene la misma forma |
+| 10 | Rutas, paquetes y rangos | Recursión con retorno temprano y suma separada del descuento |
+| 11 | Operaciones de la lista de forma recursiva | Recursión sobre nodos, comparada con los ciclos |
+| 12 | Demo, pruebas y documentación v1.0 | Integración de todo |
+
+Lo que más me quedó es que cada problema pedía una estructura distinta: la lista para el historial, la cola para la fila, la pila para deshacer y la recursión para lo que está anidado.
