@@ -175,3 +175,31 @@ Promedio urgencias: (10 + 15 + 0) / 3 = 8,33 min. Promedio generales: (0 + 75 + 
 node src/simulacion.js da exactamente la misma tabla y los mismos promedios. Paso las horas a minutos para poder sumar y restar (8:10 son 490 minutos). Antes de llamar al siguiente registro todas las llegadas que ya pasaron, y si la sala está vacía adelanto el reloj hasta la próxima llegada.
 
 El caso que más tuve que cuidar fue el de Rocky, que llega justo a las 9:00, cuando se libera el consultorio. Si registro solo las llegadas con hora menor que el reloj, Rocky no entra a tiempo y lo pasaría Max, que es general. Por eso la condición es menor o igual. Como el programa y el cálculo a mano coinciden, no hubo error que corregir.
+
+
+# MiniReto 7
+
+## Decisión de la pila
+
+La hice con nodos, igual que la cola. Apilar pone un nodo nuevo arriba que apunta al tope anterior, y desapilar mueve el tope al siguiente. Todo es O(1) sin recorrer. Con un arreglo también se podía (push y pop son O(1)), pero así reutilizo la clase Nodo y queda igual a la cola.
+
+## Editor
+
+Cada acción se guarda en la pila de deshacer con lo que se hizo y cómo revertirla. Si agregué, deshacer elimina esa atención. Si eliminé, guardo también la atención que estaba antes, para devolverla al mismo lugar. Al deshacer, la acción pasa a la pila de rehacer. Cualquier acción nueva vacía la pila de rehacer.
+
+## Traza de la secuencia (historial de Toby)
+
+El primer elemento de cada pila es el tope.
+
+| Paso | Acción | Historial | Pila deshacer | Pila rehacer |
+|---|---|---|---|---|
+| 1 | agregar A | [A] | [agregar A] | [] |
+| 2 | agregar B | [A, B] | [agregar B, agregar A] | [] |
+| 3 | eliminar A | [B] | [eliminar A, agregar B, agregar A] | [] |
+| 4 | deshacer | [A, B] | [agregar B, agregar A] | [eliminar A] |
+| 5 | deshacer | [A] | [agregar A] | [agregar B, eliminar A] |
+| 6 | rehacer | [A, B] | [agregar B, agregar A] | [eliminar A] |
+| 7 | agregar C | [A, B, C] | [agregar C, agregar B, agregar A] | [] |
+| 8 | rehacer | [A, B, C] | [agregar C, agregar B, agregar A] | [] |
+
+En el paso 8 rehacer no hace nada porque agregar C vació la pila de rehacer. Deshacer y rehacer con las pilas vacías devuelven false sin errores. node pruebas/editor.js muestra OK en los ocho pasos.
