@@ -224,3 +224,42 @@ Si se llama al siguiente con la sala vacía, llamarSiguiente devuelve null y la 
 | Recepcion | Dos colas | Urgencias primero | registrar llegada y llamar siguiente O(1) |
 | Pila | LIFO | Deshacer y rehacer | apilar, desapilar y ver tope O(1) |
 | Editor | Dos pilas | Corregir errores del registro | agregar O(1), eliminar O(n), deshacer y rehacer O(1) u O(n) si hay que buscar en el historial |
+
+
+# MiniReto 9
+
+## Diseño de las funciones
+
+contarServicios
+- Caso base: una categoría sin subcategorías, devuelve la cantidad de sus servicios.
+- Reducción: llamo la función con cada subcategoría, que es más pequeña.
+- Combinación: sumo sus servicios más lo que devuelve cada subcategoría.
+
+listarCatalogo
+- Caso base: categoría sin subcategorías, solo imprime su nombre y servicios.
+- Reducción: llamo con cada subcategoría y nivel + 1.
+- Combinación: no devuelve nada, va imprimiendo con más sangría en cada nivel.
+
+profundidad
+- Caso base: sin subcategorías la profundidad es 1.
+- Reducción: calculo la profundidad de cada subcategoría.
+- Combinación: 1 más la mayor de las subcategorías.
+
+El caso base es implícito: si no hay subcategorías, el for...of no da vueltas y no hay más llamadas.
+
+## Resultados
+
+contarServicios(catalogo) da 9 y profundidad(catalogo) da 3. Agregué Oftalmología con un servicio dentro de Especializada y, sin tocar el código, contarServicios pasó a 10, profundidad a 4 y listarCatalogo la muestra con su sangría.
+
+## Traza de la pila de llamadas: contarServicios(Cirugías)
+
+Cirugías no tiene servicios propios, entonces llama a sus dos subcategorías. Esterilización devuelve 2 y Limpieza dental devuelve 1, porque no tienen subcategorías. Cirugías suma 0 + 2 + 1 = 3.
+
+| Momento | Pila de llamadas (la primera es la de abajo) |
+|---|---|
+| 1 | contarServicios(Cirugías) |
+| 2 | contarServicios(Cirugías), contarServicios(Esterilización) |
+| 3 | sale Esterilización con 2, queda contarServicios(Cirugías) con total 2 |
+| 4 | contarServicios(Cirugías), contarServicios(Limpieza dental) |
+| 5 | sale Limpieza dental con 1, queda contarServicios(Cirugías) con total 3 |
+| 6 | sale Cirugías con 3, la pila queda vacía |
