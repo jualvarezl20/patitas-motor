@@ -140,3 +140,38 @@ Encolar y desencolar 100.000 turnos:
 | tamanio | O(1) | O(1) |
 
 La diferencia está en desencolar. shift saca el primero y después corre todos los demás una posición hacia adelante, entonces con muchos turnos cada salida cuesta más. En la cola con nodos solo muevo la referencia del frente al siguiente.
+
+
+# MiniReto 6
+
+## Cálculo a mano
+
+Cada atención dura 20 minutos y hay un consultorio. Solo se puede atender a quien ya llegó y las urgencias van primero.
+
+| Hora | Quién espera | A quién se atiende | Por qué |
+|---|---|---|---|
+| 8:00 | Toby | Toby (8:00 a 8:20) | Es el único que ha llegado |
+| 8:20 | Max, Luna (U), Simón | Luna (8:20 a 8:40) | Es urgencia |
+| 8:40 | Max, Simón, Kira (U), Nala | Kira (8:40 a 9:00) | Es urgencia |
+| 9:00 | Max, Simón, Nala, Rocky (U) | Rocky (9:00 a 9:20) | Es urgencia y llegó justo a las 9:00 |
+| 9:20 | Max, Simón, Nala | Max (9:20 a 9:40) | Primero en llegar de los generales |
+| 9:40 | Simón, Nala | Simón (9:40 a 10:00) | |
+| 10:00 | Nala | Nala (10:00 a 10:20) | |
+
+| Mascota | Llegada | Atención | Espera |
+|---|---|---|---|
+| Toby | 8:00 | 8:00 | 0 min |
+| Luna | 8:10 | 8:20 | 10 min |
+| Kira | 8:25 | 8:40 | 15 min |
+| Rocky | 9:00 | 9:00 | 0 min |
+| Max | 8:05 | 9:20 | 75 min |
+| Simón | 8:20 | 9:40 | 80 min |
+| Nala | 8:40 | 10:00 | 80 min |
+
+Promedio urgencias: (10 + 15 + 0) / 3 = 8,33 min. Promedio generales: (0 + 75 + 80 + 80) / 4 = 58,75 min.
+
+## Resultado del programa
+
+node src/simulacion.js da exactamente la misma tabla y los mismos promedios. Paso las horas a minutos para poder sumar y restar (8:10 son 490 minutos). Antes de llamar al siguiente registro todas las llegadas que ya pasaron, y si la sala está vacía adelanto el reloj hasta la próxima llegada.
+
+El caso que más tuve que cuidar fue el de Rocky, que llega justo a las 9:00, cuando se libera el consultorio. Si registro solo las llegadas con hora menor que el reloj, Rocky no entra a tiempo y lo pasaría Max, que es general. Por eso la condición es menor o igual. Como el programa y el cálculo a mano coinciden, no hubo error que corregir.
