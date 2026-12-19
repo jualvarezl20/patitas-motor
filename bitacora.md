@@ -51,3 +51,37 @@ En pruebas/lista.js revisé los seis casos del dibujo. Después de cada operaci�
 | aArreglo | O(n) | Usa recorrer |
 | estaVacia | O(1) | Revisa tamanio |
 | obtenerTamanio | O(1) | Devuelve tamanio, que voy actualizando |
+
+
+# MiniReto 3
+
+## Dibujos de eliminar
+
+Lista de partida: A -> B -> C -> null
+
+- Eliminar la cabeza: queda B -> C -> null. La cabeza pasa a B.
+- Eliminar un nodo intermedio (B): queda A -> C -> null. El siguiente de A pasa a ser C, por eso necesito tener el nodo anterior.
+- Eliminar la cola (C): queda A -> B -> null. El siguiente de B queda en null y la cola pasa a B.
+
+Por eso eliminar recorre con dos referencias, anterior y actual. Cuando encuentro el nodo, el anterior se salta al actual.
+
+## Casos borde probados
+
+- Eliminar en una lista vacía: devuelve null y la lista queda igual.
+- Eliminar el único nodo: cabeza y cola quedan en null y tamanio en 0.
+- Eliminar la cabeza: la cabeza pasa al segundo nodo.
+- Eliminar la cola: la nueva cola es el nodo anterior y su siguiente queda en null.
+- Eliminar algo que no existe: devuelve null y no cambia nada.
+- Insertar después de la cola: el nodo nuevo pasa a ser la cola.
+
+También probé eliminar un nodo intermedio, insertar en medio y buscar algo que existe y algo que no. Todo da OK y tamanio siempre coincide.
+
+## Complejidad
+
+| Método | Complejidad |
+|---|---|
+| buscar | O(n) |
+| insertarDespuesDe | O(n) para encontrar el nodo, O(1) para enlazar |
+| eliminar | O(n) |
+
+Eliminar la cola en una lista simplemente enlazada obliga a recorrer porque tengo la referencia a la cola, pero no al nodo que está antes de ella, y ese es el que tiene que quedar como nueva cola. Los nodos solo apuntan hacia adelante, entonces la única forma de encontrar el penúltimo es empezar desde la cabeza.
