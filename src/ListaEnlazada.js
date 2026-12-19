@@ -103,6 +103,16 @@ class ListaEnlazada{
         }
         return null
     }
+
+    costoTotal(){
+        let total=0
+        let actual=this.cabeza
+        while (actual!==null){
+            total+=actual.dato.costo
+            actual=actual.siguiente
+        }
+        return total
+    }
 }
 
 module.exports=ListaEnlazada

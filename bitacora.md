@@ -85,3 +85,24 @@ También probé eliminar un nodo intermedio, insertar en medio y buscar algo que
 | eliminar | O(n) |
 
 Eliminar la cola en una lista simplemente enlazada obliga a recorrer porque tengo la referencia a la cola, pero no al nodo que está antes de ella, y ese es el que tiene que quedar como nueva cola. Los nodos solo apuntan hacia adelante, entonces la única forma de encontrar el penúltimo es empezar desde la cabeza.
+
+
+# MiniReto 4
+
+## Registro clínico
+
+RegistroClinico guarda un Map donde la clave es el nombre de la mascota y el valor es su ListaEnlazada. registrarAtencion crea la lista si la mascota no existe y agrega la atención al final.
+
+El reporte (node src/reporte.js) muestra cada historial en orden, cuántas atenciones tiene y el costo total: Lola $275.000, Toby $265.000 y Mía $280.000. La vacunación la saco con buscar, sin índices. Mía sale "sin registro".
+
+## Lista enlazada vs arreglo
+
+| Operación | Lista enlazada | Arreglo |
+|---|---|---|
+| Agregar al final | O(1), uso la cola | O(1) con push |
+| Agregar al inicio | O(1), cambio la cabeza | O(n) con unshift, mueve todos los elementos |
+| Acceder a la atención número k | O(n), hay que recorrer k nodos | O(1), arreglo[k] |
+| Buscar | O(n) | O(n) |
+| Eliminar la primera | O(1), la cabeza pasa al siguiente | O(n) con shift, mueve todos los elementos |
+
+La lista gana cuando se agrega o se quita al inicio, y el arreglo gana cuando hay que ir directo a una posición.
